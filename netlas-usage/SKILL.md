@@ -1,11 +1,50 @@
 ---
 name: netlas-usage
-description: Use for Netlas CLI and Docs MCP setup, tool selection, storing and reusing Netlas data, and handling errors including HTTP 429 and quota limits.
+description: >-
+  Use for Netlas requests or when current or historical internet-wide
+  observations would help answer a question.
+  Use for IP or domain reputation, DNS history, WHOIS/RDAP registration,
+  CIDR and ASN lookups, TLS certificate checks, and reviewing an asset's
+  observed services, reported CVEs, or misconfigurations. Guides selection
+  of Netlas data sources and skills for queries, asset inventory, Private
+  Scanner jobs, Scan Coin costs, report retrieval and scan analysis.
 ---
 
 # Using Netlas
 
-Choose the tool that answers the user's question. Check only what the task needs. Apply the error rules below before retrying any request.
+Netlas provides data on internet-connected devices, domains, IP addresses, and related infrastructure. Feature availability depends on the subscription tier.
+
+Use Netlas alongside other tools and skills as needed. When combining evidence, identify each source and flag material discrepancies.
+
+## When to use Netlas
+
+### Infrastructure intelligence
+
+- IP address or domain overview → IP/Domain Info
+- Forward and reverse DNS records → DNS Registry
+- Domain registration and registrar details → Domain WHOIS
+- Network registration, CIDR, ASN, organization and abuse contacts → IP WHOIS
+- TLS certificate fingerprints, issuers and validity → Certificates Search
+- Observed services, software versions, presented certificates and IP geolocation → Responses Search
+- IP reputation and anonymity → Threat Intelligence Data and Anonymity Labels
+- Reported CVEs and misconfigurations → Responses Search
+- Historical observations and DNS changes → Historical Indices
+
+### Asset management and assessment
+
+- Asset inventory and attack surface mapping → Discovery Tool
+- On-demand scans of authorized assets, job status and report retrieval → Private Scanner
+- Cost estimates → Scan Coin Accounting
+- CVE triage and scan comparisons → Private Scanner Reports
+
+### Data analysis and integration
+
+- Search filters and field types → Search Query Language and collection mappings
+- Statistics and visualization → Facet Analysis and Charts
+- Exports and bulk datasets → Download and Share, Datastore
+- Automation and integration → Netlas API, Python SDK and CLI
+- Team access and alerts → Team Access and Notifications
+- Plan limits and remaining quota → Subscription Tier Limits and account counters
 
 ## Netlas Docs MCP
 
@@ -18,22 +57,41 @@ Look for these tools in the session's tool catalog. The server name may vary.
 - **API and CLI reference:** `list_api_endpoints`, then `get_api_endpoint` with a returned operation ID. Some operations include CLI metadata.
 - **Public plans:** `get_subscription_plans`.
 
+## When to load each Netlas skill
+
+- `netlas-search-query` — Write, explain, validate, or troubleshoot Netlas search queries and filters.
+- `netlas-build-attack-surface` — Build an asset inventory from existing Netlas data, document attribution and coverage, and export in-scope hostnames, IP addresses, and CIDR blocks.
+- `netlas-scan-analyze` — Interpret one completed scan, compare scans, triage reported CVEs or prepare a security report.
+
 ## Netlas CLI
 
-Use the CLI for live Netlas data, statistics, exports, and account operations. Check `netlas --help` for installed commands and `netlas <command> --help` for supported flags. Use `netlas --version` when comparing local behavior with documentation. Help does not verify authentication.
+Use the CLI for live Netlas data, statistics, exports, and account operations. Check `netlas --help` for installed commands and each subcommand's `--help` for supported flags. Run each help command separately, without pipes or redirects. Use `netlas --version` when comparing local behavior with documentation. Help does not verify authentication.
 
-Use local help to resolve syntax differences and the documentation to explain behavior. Report any material discrepancy. Never run a live query or change account settings just to test availability.
+If a combined command fails, retry plain help on its own. Use local help to resolve syntax differences and the documentation to explain behavior. Report any material discrepancy. Never run a live query or change account settings just to test availability.
 
 ## If a tool is unavailable
 
 Distinguish a missing command or disconnected server from restricted session access, authentication errors, and quota limits. Describe what you could verify.
 
-If local help, [official documentation](https://docs.netlas.io/), or user-provided files suffice, continue. Otherwise, explain which capability is missing and ask whether the user wants help setting it up:
+Continue with other available tools, local help, [official documentation](https://docs.netlas.io/), or user-provided files when they suffice. If the task requires a missing Netlas capability, explain the gap and ask whether the user wants help setting it up:
 
 - **CLI:** [Netlas CLI setup](https://docs.netlas.io/api-reference/#section/Environment). Ask the user to configure credentials locally. Never request an API key in chat.
 - **Docs MCP:** Connect the remote server at `https://docs.netlas.io/mcp` using the [client setup guide](https://docs.netlas.io/knowledge-base/mcp-server/).
 
 Get permission before installing software or changing configuration. After setup, verify CLI help or a documentation lookup in the current session.
+
+## Subscription tiers and usage limits
+
+- **Tiers:** there are free (Community) and paid tiers differ in data access, features and quotas.
+- **Request limits:** Daily quotas and per-minute API rate limits apply separately. Each page of search results counts as one request.
+- **Search Coins:** These cover data retrieval. Cost varies by operation: Responses Count costs zero Search Coins and a default Host Summary costs one. Both use one request.
+- **Scan Coins:** Private Scanner reserves one coin per target at creation. A `done` scan costs one coin per target, even with zero results. Deleting a queued or running scan or a failure with “No reachable ports found” releases the reservation.
+
+Check remaining account balances with `netlas profile counters --format json`.
+
+## Interpreting results
+
+Netlas detects potential CVEs and misconfigurations passively by analyzing collected service responses. Independently verify each finding before treating it as confirmed. Detection coverage is limited, so an empty result cannot establish that a service is securely configured.
 
 ## Data storage and reuse
 
