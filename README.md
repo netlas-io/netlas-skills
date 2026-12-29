@@ -19,7 +19,7 @@ Several clients support Skills over MCP, including:
 - [OpenCode](https://opencode.ai/docs/skills#mcp-skills).
 - [VS Code with GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills#_use-skills-from-an-mcp-server) (experimental). Use the Copilot harness and enable `chat.agentHost.mcpSkills.enabled`.
 
-## Install with `npx skills`
+## Install with npx skills
 
 You’ll need [Node.js](https://nodejs.org/) 22.20.0 or later with `npx` and a [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Choose either a local or a global installation.
 
@@ -66,6 +66,8 @@ Depending on the task, you may need to set up these tools separately:
 
 - **[Netlas CLI](https://docs.netlas.io/api-reference/#section/Environment)** for live data, exports, and account operations. Configure your API key locally. Never paste it into chat.
 - **[Netlas Docs MCP](https://docs.netlas.io/knowledge-base/mcp-server/)** for product documentation, field definitions, and API details. If the server is unavailable, the agent can use the [official web documentation](https://docs.netlas.io/).
+
+See the [Netlas Agent Skill guide](https://docs.netlas.io/knowledge-base/agent-skills/) for an overview of supported workflows.
 
 ## AI safety guardrails
 
