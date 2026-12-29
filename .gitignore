@@ -1,4 +1,15 @@
+# Local configuration and generated data
 .DS_Store
 .opencode
 netlas-data/
 coverage-tests/
+
+# Credentials and private keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
