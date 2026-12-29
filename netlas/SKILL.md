@@ -79,7 +79,7 @@ Docs MCP provides reference material only. It cannot run live data queries or re
 
 ## Task references
 
-Read only the references needed for the current task. The shared rules in this file apply throughout. Resolve each relative link from the Markdown file that contains it.
+Before starting a task listed below, read and follow the corresponding reference. Read additional references only when needed. The shared rules in this file apply throughout. Resolve each relative link from the Markdown file that contains it.
 
 | Task | Reference |
 |---|---|
