@@ -9,6 +9,16 @@ This skill helps your AI assistant use [Netlas](https://netlas.io/) to:
 
 The skill follows the [Agent Skills specification](https://agentskills.io/specification).
 
+## Use Skills over MCP
+
+If your client supports **Skills over MCP**, just add the [Netlas Docs MCP server](https://docs.netlas.io/knowledge-base/mcp-server/) (`https://docs.netlas.io/mcp`) to your client. No separate skill installation is required.
+
+Several clients support Skills over MCP, including:
+
+- [Claude Code](https://code.claude.com/docs/en/skills#skills-from-mcp-servers) v2.1.331 or later (v2.1.347 or later for claude.ai connectors).
+- [OpenCode](https://opencode.ai/docs/skills#mcp-skills).
+- [VS Code with GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/agent-skills#_use-skills-from-an-mcp-server) (experimental). Use the Copilot harness and enable `chat.agentHost.mcpSkills.enabled`.
+
 ## Install with `npx skills`
 
 You’ll need [Node.js](https://nodejs.org/) 22.20.0 or later with `npx` and a [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Choose either a local or a global installation.

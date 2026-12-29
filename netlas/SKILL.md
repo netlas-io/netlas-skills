@@ -3,7 +3,7 @@ name: netlas
 license: MIT
 metadata:
   author: netlas-io
-  version: "0.1.1"
+  version: "0.1.2"
 description: >-
   Use for Netlas requests, including search queries and filters, CLI setup,
   account limits and saved Netlas files. Covers IP and domain reputation,
@@ -74,7 +74,7 @@ For this opening turn, translate only the question and four short choices. Omit 
 
 For all Netlas documentation lookups, prefer Netlas Docs MCP. Use the [official web documentation](https://docs.netlas.io/) only when Docs MCP is unavailable.
 
-Docs MCP provides reference material only. It cannot run live data queries or report the user's remaining quota.
+Docs MCP provides reference material and delivers the Netlas skill to clients that support Skills over MCP. It cannot run live data queries or report the user's remaining quota.
 
 - **Documentation:** `search_docs`, then `get_doc` with a returned location.
 - **Fields:** `search_mapping` or `list_mapping_subfields`, then `get_mapping_field` for an exact field in the same collection.
@@ -84,6 +84,8 @@ Docs MCP provides reference material only. It cannot run live data queries or re
 ## Task references
 
 Before starting a task listed below, read and follow the corresponding reference. Read additional references only when needed. The shared rules in this file apply throughout. Resolve each relative link from the Markdown file that contains it.
+
+When using the skill through MCP, load the corresponding references through the client's Skills over MCP mechanism. Do not assume that the skill files exist locally.
 
 | Task | Reference |
 |---|---|
