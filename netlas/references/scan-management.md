@@ -1,11 +1,6 @@
----
-name: netlas-scan-management
-description: Manage authorized Netlas Private Scanner jobs. Check plan limits and Scan Coins, choose scan mode and agent location, create or repeat scans, monitor progress, rename, reprioritize, cancel or delete jobs, and retrieve reports through the CLI or API.
----
-
 # Manage Netlas Private Scanner jobs
 
-Follow `netlas-usage` for access, storage and errors. Use the user's language. Start with the requested task:
+Use the user's language. Start with the requested task:
 
 | Request | What to do |
 |---|---|
@@ -13,7 +8,7 @@ Follow `netlas-usage` for access, storage and errors. Use the user's language. S
 | Plan or simulate a job | Follow steps 1–3 only. Answer with scope, cost, restrictions and unresolved questions or the agreed choices. Stop there. Omit technical instructions and launch invitations. |
 | Create or repeat an authorized job | Follow steps 1–4. A repeat is a new, separately billed job. |
 | Check progress, download a report or change a job | Go directly to [existing jobs](#existing-jobs). Skip new-job questions. |
-| Interpret saved results or compare reports | Use `netlas-scan-analyze`. For a brief question about saved files, answer once without progress messages. |
+| Interpret saved results or compare reports | See [scan analysis](scan-analyze.md). For a brief question about saved files, answer once without progress messages. |
 
 An inventory, estimate, plan or simulation never authorizes a scan. For estimates, planning and simulation, leave jobs unchanged and write files only if requested. Distinguish user-supplied information from verified facts.
 
@@ -41,9 +36,9 @@ Verify the original scope, name, mode and agent. Treat these settings as settled
 
 ### Plan and limits
 
-For public plan questions, use `get_subscription_plans` in `details` mode. For an account-specific request, check the active plan and relevant limits, including target and stored-job capacity for a new job.
+For public plan questions, consult the documented plan limits. For an account-specific request, check the active plan and relevant limits, including target and stored-job capacity for a new job.
 
-Filter `netlas profile info --format json` locally to the needed `plan` fields before any output reaches the session. The raw profile can contain `api_key` and personal details.
+Follow the [credential protection rules](../SKILL.md#credential-protection) for every profile lookup. Use only the required `plan` fields.
 
 | Plan | What to check |
 |---|---|
@@ -58,7 +53,7 @@ Estimate one Scan Coin per distinct submitted target. Count a hostname and an ex
 
 Give the estimate and its basis. Keep it separate from an actual debit or a guaranteed upper bound.
 
-For account capacity, check `scan_coins.left` (`-1` means unlimited) and `scan_coins.reserved_coins` in `netlas profile counters --format json`. If capacity is insufficient, report the shortfall and stop before submission.
+For account capacity, follow the [account balance checks](../SKILL.md#account-balances) before using `scan_coins.left` (`-1` means unlimited) and `scan_coins.reserved_coins`. If capacity is unknown or insufficient, stop before submission and report the gap or confirmed shortfall.
 
 ### Available locations
 
@@ -143,9 +138,9 @@ A `done` scan costs one Scan Coin per target in its scope, even with zero respon
 
 ### Retrieve a report
 
-Reuse a suitable saved report or retrieve it after `done`. Validate JSON and match `scan_id` to the job's `id`. The report's `created_at` records generation time. Save reports under `netlas-data/` following `netlas-usage`.
+Reuse a suitable saved report or retrieve it after `done`. Validate JSON and match `scan_id` to the job's `id`. The report's `created_at` records generation time. Save reports under `netlas-data/` following the [shared storage rules](../SKILL.md#data-storage-and-reuse).
 
-For a download request, report the path, size and any gaps. For analysis, pass the verified job and report to `netlas-scan-analyze` and follow the user's requested answer format.
+For a download request, report the path, size and any gaps. For analysis, use the verified job and report with the [scan analysis guide](scan-analyze.md) and follow the user's requested answer format.
 
 ### Change or cancel a job
 
@@ -159,7 +154,7 @@ Recheck state first. If a job finished while cancellation was pending, preserve 
 
 ### Check interface support
 
-Check `netlas scanner --help` and the relevant subcommand's `--help` separately. Prefer the installed CLI when it supports the requested operation and settings. For missing capabilities, use Netlas Docs MCP `list_api_endpoints` and `get_api_endpoint` to check the current request schema, authentication and response shape.
+Check `netlas scanner --help` and the relevant subcommand's `--help` separately. Prefer the installed CLI when it supports the requested operation and settings. For missing capabilities, check the current request schema, authentication and response shape in the Netlas API reference.
 
 | Task | CLI 0.8.2 | Documented API |
 |---|---|---|
@@ -177,7 +172,7 @@ CLI and Python SDK 0.8.2 lack mode selection. Check the installed client and the
 
 Use the existing credential for the intended Netlas account. Never request a key in chat or display a credential file. Keep credentials out of command arguments, traces, logs, reports and saved requests.
 
-CLI 0.8.2 stores `netlas.key` under `appdirs.user_config_dir("netlas")`. Its `netlas.helpers.get_api_key()` reads that file. Use the trusted interpreter from the installed CLI environment with `-I` to avoid importing workspace code. If unavailable, use an approved local secret provider or follow `netlas-usage` for setup.
+CLI 0.8.2 stores `netlas.key` under `appdirs.user_config_dir("netlas")`. Its `netlas.helpers.get_api_key()` reads that file. Use the trusted interpreter from the installed CLI environment with `-I` to avoid importing workspace code. If unavailable, use an approved local secret provider or follow the [setup instructions](../SKILL.md#if-a-tool-is-unavailable).
 
 This read-only example passes the Bearer header to `curl` on stdin. Use the official HTTPS origin, verify TLS and disable redirects.
 

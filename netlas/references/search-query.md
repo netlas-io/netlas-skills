@@ -1,11 +1,6 @@
----
-name: netlas-search-query
-description: Use to write, explain, check, or troubleshoot Netlas search queries and filters across Responses, DNS Registry, Domain WHOIS, IP WHOIS, and Certificates.
----
-
 # Write a Netlas query
 
-Follow `netlas-usage` for tools, data reuse and limits. When asked to write, explain or correct a query, run it only if the user requests execution or results.
+When asked to write, explain or correct a query, run it only if the user requests execution or results.
 
 ## 1. Identify the question
 
@@ -15,11 +10,11 @@ Choose the collection that records the requested fact. Use Certificates for cert
 
 ## 2. Verify fields and operators
 
-Use Netlas Docs MCP for the selected collection:
+Consult Netlas documentation for the selected collection:
 
-1. Use `search_mapping` in the selected collection, then `get_mapping_field` for each exact path. Check meaning, type, units and deprecation. Prefer a direct field over inferring a value from a port or string pattern.
-2. Use `search_docs` for `Data Types` and read the returned section with `get_doc`. Match the operator to the mapped type. A numeric-looking header can be text and differ from a measured value.
-3. For syntax, search for the specific operation: `Range Search`, `Logical Operators`, `Exact Match`, `Wildcards` or `Regex`. Read the relevant section with `get_doc`. Reuse lookups across related conditions.
+1. Check each exact field path in the collection mapping for meaning, type, units and deprecation. Prefer a direct field over inferring a value from a port or string pattern.
+2. Read `Data Types`. Match the operator to the mapped type. A numeric-looking header can be text and differ from a measured value.
+3. For syntax, read the section for the specific operation: `Range Search`, `Logical Operators`, `Exact Match`, `Wildcards` or `Regex`. Reuse lookups across related conditions.
 
 ## 3. Build or review the filter
 

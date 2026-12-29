@@ -1,11 +1,6 @@
----
-name: netlas-build-attack-surface
-description: Load before working on a Netlas asset inventory or attack surface. Includes building, extending, resuming, auditing, reconciling saved Discovery exports, repairing a CSV checkpoint or TXT inventory, and reviewing possible shadow IT. Applies even when the user requests local files only. For an open-ended assessment, start with netlas-usage.
----
-
 # Build an attack surface with the Netlas Discovery API
 
-**Deliver two files:** a CSV plan and checkpoint, and a TXT inventory. Follow `netlas-usage` for storage, reuse, limits and errors. Inventory decisions never authorize scanning. Use the user's language throughout, including headings and questions.
+**Deliver two files:** a CSV plan and checkpoint, and a TXT inventory. Inventory decisions never authorize scanning. Use the user's language throughout, including headings and questions.
 
 **First Discovery reply:** Ask any necessary questions first, including their choices. If there are no questions, start with a short work update. End that same reply with this notice, translated into the user's language, as a separate final paragraph:
 
@@ -89,7 +84,7 @@ For manual edits, keep one line and six delimiter commas per row, including a tr
 
 ## 3. Review Discovery evidence
 
-Validate saved responses locally. For large files, summarize counts, exceptions, plan changes and evidence needed for decisions. Check the installed CLI's `--help` for syntax and Netlas Docs MCP for behavior and fields.
+Validate saved responses locally. For large files, summarize counts, exceptions, plan changes and evidence needed for decisions. Check the installed CLI's `--help` for syntax and Netlas documentation for behavior and fields.
 
 ### Read the preview
 
@@ -127,7 +122,7 @@ netlas discovery fetch --node-type domain --format json --no-color example.com S
 
 ### Recover incomplete directions
 
-For a Discovery timeout, allow at most three retries after the initial request. Count prior attempts when resuming. Follow `netlas-usage` for service limits and errors.
+For a Discovery timeout, allow at most three retries after the initial request. Count prior attempts when resuming. Follow the [shared rules for errors and rate limits](../SKILL.md#errors-and-rate-limits).
 
 - Distinguish a local wall-clock timeout from a Netlas HTTP `504`. For a local timeout on a large request, allow a longer bounded timeout on the next attempt. For repeated Netlas `504` responses or a result set the service cannot return, follow smaller Discovery branches from independently verified nodes in scope. Merge their evidence and deduplicate the results. Keep the original direction marked incomplete unless its result set is recovered.
 - Recheck a count mismatch with a fresh count-and-fetch pair when practical. Use the documented Discovery API or SDK if the CLI hides the count used for the result. Pass the fresh `X-Count-Id` to the result call for the same node and direction, then compare the raw row count against that paired count. Record rejected and duplicate rows separately. If the discrepancy persists, report both counts and the remaining gap. Use documented pagination if the interface supports it.
@@ -141,7 +136,7 @@ Record the source, collection, observation or index date when available, and wha
 
 ### Combining sources
 
-Use Netlas Search or other available sources to clarify missing or disputed facts. Discovery and Search can reflect the same underlying record. Count that evidence once. Verify field meanings in the relevant Docs MCP mapping.
+Use Netlas Search or other available sources to clarify missing or disputed facts. Discovery and Search can reflect the same underlying record. Count that evidence once. Verify field meanings in the relevant Netlas collection mapping.
 
 - **Registration:** Use Netlas Domain WHOIS for domain registration and Netlas IP WHOIS for address allocation. The registered organization may differ from the operator.
 - **DNS:** Compare name-to-address associations with dated DNS Registry records. DNS alone cannot establish ownership.
@@ -293,7 +288,7 @@ Respect a requested stopping point, such as a sample, one batch or a time limit.
 - If decisions remain, [list the open questions](#ask-for-outstanding-decisions) first and report **waiting for input**. Otherwise lead with the outcome. State execution, coverage and file verification separately.
 - Link both files. For **Main infrastructure**, report hostnames, individual IP entries, CIDR blocks and distinct addresses covered. Split **Possible shadow IT** into in-scope and review-only hosts. Explain zero counts. For extensions, separate additions, changed decisions and outstanding gaps.
 - Include the subject, classification, related asset, evidence and recommended owner check for each candidate or confirmed case. Group known aliases. For long lists, summarize and point to `Check = Shadow IT review`. If none qualify, state what evidence was reviewed and any coverage gaps.
-- Summarize `Partial`, `Blocked` and `Failed` checks and count discrepancies. Distinguish a successful lookup with no matches from a failed lookup whose result is unknown. Refer a separate scan request to `netlas-scan-management`.
+- Summarize `Partial`, `Blocked` and `Failed` checks and count discrepancies. Distinguish a successful lookup with no matches from a failed lookup whose result is unknown. For a separate scan request, see [scan management](scan-management.md).
 
 ## File examples
 

@@ -1,11 +1,6 @@
----
-name: netlas-scan-analyze
-description: Interpret completed Netlas scans and saved job or report files, including questions about actual coverage and completion time. Document exposure and software changes, triage reported CVEs, compare findings and prepare reports. For brief answers, load silently and answer once.
----
-
 # Analyze Netlas scan results
 
-Use this skill for completed Netlas Private Scanner reports. For new jobs, status checks or report retrieval, use `netlas-scan-management`. Follow `netlas-usage` for data reuse, storage, limits and errors.
+Use this guide for completed Netlas Private Scanner reports. For new jobs, status checks or report retrieval, see [scan management](scan-management.md).
 
 **Choose the answer format first.** Use the user's language. Verify the evidence relevant to the question.
 
@@ -66,7 +61,7 @@ For each issue, give the endpoint, observed setting or certificate, consequence 
 
 ## 3. Interpret reported CVE matches
 
-Netlas matches CVEs passively. A match alone cannot confirm a vulnerability. Even for saved reports, read **How Netlas Links Vulnerabilities** and **Relevance of Vulnerability Data** in Netlas Docs MCP before triage.
+Netlas matches CVEs passively. A match alone cannot confirm a vulnerability. For the [required documentation review](../SKILL.md#interpreting-results), read **How Netlas Links Vulnerabilities** and **Relevance of Vulnerability Data**.
 
 ### Normalize rows before counting
 
@@ -119,7 +114,7 @@ Use the requested **baseline → destination** order for every change, even when
 
 ### Obtain the comparison
 
-Reuse a suitable comparison in the requested direction. For retrieval, check `compareScans` in Netlas Docs MCP. If the CLI lacks support, use the documented read-only API with existing authentication.
+Reuse a suitable comparison in the requested direction. For retrieval, check `compareScans` in the Netlas API reference. If the CLI lacks support, use the documented read-only API with existing authentication.
 
 - Pass distinct **scan IDs** as `from` (baseline) and `to` (destination). Verify both returned scan and report IDs.
 - Compare `summary` with counts of event records in each relevant section (`scope`, `responses`, `cve`). A single changed record can have many changed fields. The API omits unchanged records. Missing sections are incomplete.
